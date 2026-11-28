@@ -1,0 +1,8 @@
+- Mehrere Serverprofile mit QR-Einrichtung und SSL-Prüfung pro Server
+- Click'N'Load-Zielserver auswählen oder Schnellauswahl nutzen
+- Unterstützung für ReCaptcha, Turnstile und HCaptcha
+- Pakete, Dateien und Remote-Einstellungen durchsuchen
+- Pakete und Dateien per Drag-and-drop neu anordnen; Paketpasswörter bearbeiten
+- Bildschirm eingeschaltet lassen und Paketnamen umbrechen
+- Beenden bestätigen; Einstellungen und Menüs neu geordnet
+- UI, Navigation, Captchas und Stabilität verbessert

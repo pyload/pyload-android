@@ -1,3 +1,17 @@
+0.4.3:
+* Add support for configuring and switching between multiple pyLoad servers
+* Add QR code scanning to import server connection details
+* Add Click'N'Load destination selection and quick-select options for multiple servers
+* Add per-server SSL certificate validation settings
+* Add support for ReCaptcha, Turnstile, and HCaptcha challenges
+* Add search for packages, files, and remote settings
+* Add drag-and-drop reordering for packages and files
+* Add package password editing
+* Add preferences to keep the screen on and control package-name wrapping
+* Add exit confirmation and reorganize settings and menus
+* Improve navigation, settings organization, and UI styling
+* Improve captcha loading and submission, search behavior, and stability
+
 0.4.2:
 * Update for pyload-ng, replace Thrift client with REST client by @Sab44 in https://github.com/pyload/pyload-android/pull/43
 * Requires pyLoad v0.5.x designed for Android 15, works with Android 5.0 or above
@@ -48,4 +62,3 @@
 * ActionBar for Android ICS and above
 * Allow to send links to pyLoad app
 * Improved performance, reduced footprint
-

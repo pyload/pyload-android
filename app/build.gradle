@@ -39,8 +39,8 @@ android {
         applicationId = "org.pyload.android.client"
         minSdk = 21
         targetSdk = 35
-        versionCode = 24
-        versionName = "v0.4.2"
+        versionCode = 25
+        versionName = "v0.4.3"
 
         buildConfigField "String", "GIT_COMMIT", "\"${getGitHash()}\""
         buildConfigField "String", "BUILD_DATE", "\"${new java.text.SimpleDateFormat("dd-MMM-yyyy HH:mm:ss", java.util.Locale.US).format(new java.util.Date())}\""

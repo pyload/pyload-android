@@ -1,0 +1,8 @@
+- Multiple server profiles with QR setup and per-server SSL validation
+- Click'N'Load server selection and quick select
+- ReCaptcha, Turnstile, and HCaptcha support
+- Search packages, files, and remote settings
+- Drag-and-drop reordering; edit package passwords
+- New preferences: keep screen on and wrap package names
+- Confirm before exiting; reorganized settings and menus
+- Improved UI, navigation, captcha handling, and stability
