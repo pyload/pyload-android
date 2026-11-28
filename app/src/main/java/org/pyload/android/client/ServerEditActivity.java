@@ -12,6 +12,7 @@ import android.view.MenuItem;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
+import androidx.core.os.BundleCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
@@ -151,12 +152,7 @@ public class ServerEditActivity extends AppCompatActivity {
             }
 
             if (getArguments() != null && getArguments().containsKey("deep_link_uri")) {
-                Uri uri;
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    uri = getArguments().getParcelable("deep_link_uri", Uri.class);
-                } else {
-                    uri = getArguments().getParcelable("deep_link_uri");
-                }
+                Uri uri = BundleCompat.getParcelable(getArguments(), "deep_link_uri", Uri.class);
                 if (uri != null) {
                     if (uri.getQueryParameter("host") != null) server.setHost(uri.getQueryParameter("host"));
                     if (uri.getQueryParameter("port") != null) server.setPort(uri.getQueryParameter("port"));
