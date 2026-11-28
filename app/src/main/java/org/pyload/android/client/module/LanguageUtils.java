@@ -32,6 +32,7 @@ public class LanguageUtils {
         }
     }
 
+    @SuppressWarnings("deprecation")
     public static void updateResourcesLocale(Context context, String language) {
         Locale locale = language.isEmpty() ? Locale.getDefault() : Locale.forLanguageTag(language);
         Configuration config = context.getResources().getConfiguration();
