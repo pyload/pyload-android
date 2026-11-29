@@ -8,7 +8,6 @@ import android.media.AudioAttributes;
 import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.media.AudioTrack;
-import android.media.Image;
 import android.media.Ringtone;
 import android.media.RingtoneManager;
 import android.media.ToneGenerator;
@@ -27,11 +26,9 @@ import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.OptIn;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.camera.core.Camera;
 import androidx.camera.core.CameraSelector;
-import androidx.camera.core.ExperimentalGetImage;
 import androidx.camera.core.ImageAnalysis;
 import androidx.camera.core.ImageProxy;
 import androidx.camera.core.Preview;
@@ -40,17 +37,22 @@ import androidx.camera.view.PreviewView;
 import androidx.core.content.ContextCompat;
 
 import com.google.common.util.concurrent.ListenableFuture;
-import com.google.mlkit.vision.barcode.BarcodeScanner;
-import com.google.mlkit.vision.barcode.BarcodeScannerOptions;
-import com.google.mlkit.vision.barcode.BarcodeScanning;
-import com.google.mlkit.vision.barcode.common.Barcode;
-import com.google.mlkit.vision.common.InputImage;
+import com.google.zxing.BinaryBitmap;
+import com.google.zxing.DecodeHintType;
+import com.google.zxing.MultiFormatReader;
+import com.google.zxing.NotFoundException;
+import com.google.zxing.PlanarYUVLuminanceSource;
+import com.google.zxing.Result;
+import com.google.zxing.common.HybridBinarizer;
 
 import org.pyload.android.client.models.Server;
 import org.pyload.android.client.module.LanguageUtils;
 import org.pyload.android.client.module.Utils;
 
-import java.util.List;
+import java.nio.ByteBuffer;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -68,7 +70,7 @@ public class BarcodeScannerActivity extends AppCompatActivity {
 
     private ProcessCameraProvider cameraProvider;
     private Camera camera;
-    private BarcodeScanner barcodeScanner;
+    private MultiFormatReader multiFormatReader;
     private ExecutorService cameraExecutor;
 
     private boolean isScanned = false;
@@ -120,10 +122,12 @@ public class BarcodeScannerActivity extends AppCompatActivity {
 
         initSuccessAudioTrack();
 
-        BarcodeScannerOptions options = new BarcodeScannerOptions.Builder()
-                .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
-                .build();
-        barcodeScanner = BarcodeScanning.getClient(options);
+        multiFormatReader = new MultiFormatReader();
+        Map<DecodeHintType, Object> hints = new EnumMap<>(DecodeHintType.class);
+        hints.put(DecodeHintType.POSSIBLE_FORMATS, Collections.singletonList(com.google.zxing.BarcodeFormat.QR_CODE));
+        hints.put(DecodeHintType.TRY_HARDER, Boolean.TRUE);
+        multiFormatReader.setHints(hints);
+
         cameraExecutor = Executors.newSingleThreadExecutor();
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
@@ -177,52 +181,140 @@ public class BarcodeScannerActivity extends AppCompatActivity {
         }
     }
 
-    @OptIn(markerClass = ExperimentalGetImage.class)
     private void processImageProxy(ImageProxy imageProxy) {
         if (isScanned) {
             imageProxy.close();
             return;
         }
 
-        Image mediaImage = imageProxy.getImage();
-        if (mediaImage != null) {
-            InputImage image = InputImage.fromMediaImage(mediaImage, imageProxy.getImageInfo().getRotationDegrees());
-            barcodeScanner.process(image)
-                    .addOnSuccessListener(this::handleBarcodes)
-                    .addOnFailureListener(e -> Log.e(TAG, "Barcode processing failed", e))
-                    .addOnCompleteListener(task -> imageProxy.close());
-        } else {
+        try {
+            ImageProxy.PlaneProxy[] planes = imageProxy.getPlanes();
+            if (planes == null || planes.length == 0) {
+                return;
+            }
+
+            ImageProxy.PlaneProxy yPlane = planes[0];
+            ByteBuffer yBuffer = yPlane.getBuffer();
+            int rowStride = yPlane.getRowStride();
+            int pixelStride = yPlane.getPixelStride();
+            int width = imageProxy.getWidth();
+            int height = imageProxy.getHeight();
+
+            byte[] yBytes = extractYData(yBuffer, rowStride, pixelStride, width, height);
+
+            int rotationDegrees = imageProxy.getImageInfo().getRotationDegrees();
+            byte[] rotatedBytes = yBytes;
+            int rotatedWidth = width;
+            int rotatedHeight = height;
+
+            if (rotationDegrees == 90) {
+                rotatedBytes = rotate90(yBytes, width, height);
+                rotatedWidth = height;
+                rotatedHeight = width;
+            } else if (rotationDegrees == 180) {
+                rotatedBytes = rotate180(yBytes, width, height);
+            } else if (rotationDegrees == 270) {
+                rotatedBytes = rotate270(yBytes, width, height);
+                rotatedWidth = height;
+                rotatedHeight = width;
+            }
+
+            PlanarYUVLuminanceSource source = new PlanarYUVLuminanceSource(
+                    rotatedBytes,
+                    rotatedWidth,
+                    rotatedHeight,
+                    0,
+                    0,
+                    rotatedWidth,
+                    rotatedHeight,
+                    false
+            );
+
+            BinaryBitmap binaryBitmap = new BinaryBitmap(new HybridBinarizer(source));
+            Result result = multiFormatReader.decodeWithState(binaryBitmap);
+            if (result != null && result.getText() != null && !result.getText().trim().isEmpty()) {
+                handleScannedData(result.getText().trim());
+            }
+        } catch (NotFoundException ignored) {
+            // Normal: frame does not contain a QR code
+        } catch (Exception e) {
+            Log.e(TAG, "Error analyzing image", e);
+        } finally {
+            multiFormatReader.reset();
             imageProxy.close();
         }
     }
 
-    private synchronized void handleBarcodes(List<Barcode> barcodes) {
-        if (isScanned || barcodes == null || barcodes.isEmpty()) return;
-
-        boolean foundValid = false;
-        boolean foundAnyQr = false;
-
-        for (Barcode barcode : barcodes) {
-            String rawValue = barcode.getRawValue();
-            if (rawValue != null && !rawValue.trim().isEmpty()) {
-                foundAnyQr = true;
-                Server server = Utils.parsePyloadServerQr(rawValue.trim());
-                if (server != null) {
-                    isScanned = true;
-                    foundValid = true;
-                    playSuccessFeedbackTone();
-                    vibrateSuccessFeedback();
-
-                    Intent resultIntent = new Intent();
-                    resultIntent.putExtra(EXTRA_SCANNED_DATA, rawValue.trim());
-                    setResult(RESULT_OK, resultIntent);
-                    mainHandler.postDelayed(this::finish, 150);
-                    break;
+    private byte[] extractYData(ByteBuffer buffer, int rowStride, int pixelStride, int width, int height) {
+        byte[] yData = new byte[width * height];
+        int pos = 0;
+        int originalPosition = buffer.position();
+        try {
+            if (rowStride == width && pixelStride == 1) {
+                buffer.get(yData, 0, width * height);
+            } else {
+                for (int row = 0; row < height; row++) {
+                    buffer.position(originalPosition + row * rowStride);
+                    if (pixelStride == 1) {
+                        buffer.get(yData, pos, width);
+                        pos += width;
+                    } else {
+                        for (int col = 0; col < width; col++) {
+                            yData[pos++] = buffer.get(originalPosition + row * rowStride + col * pixelStride);
+                        }
+                    }
                 }
             }
+        } finally {
+            buffer.position(originalPosition);
         }
+        return yData;
+    }
 
-        if (!foundValid && foundAnyQr) {
+    private byte[] rotate90(byte[] data, int width, int height) {
+        byte[] rotated = new byte[data.length];
+        int i = 0;
+        for (int x = 0; x < width; x++) {
+            for (int y = height - 1; y >= 0; y--) {
+                rotated[i++] = data[y * width + x];
+            }
+        }
+        return rotated;
+    }
+
+    private byte[] rotate180(byte[] data, int width, int height) {
+        byte[] rotated = new byte[data.length];
+        for (int i = 0; i < data.length; i++) {
+            rotated[data.length - 1 - i] = data[i];
+        }
+        return rotated;
+    }
+
+    private byte[] rotate270(byte[] data, int width, int height) {
+        byte[] rotated = new byte[data.length];
+        int i = 0;
+        for (int x = width - 1; x >= 0; x--) {
+            for (int y = 0; y < height; y++) {
+                rotated[i++] = data[y * width + x];
+            }
+        }
+        return rotated;
+    }
+
+    private synchronized void handleScannedData(String rawValue) {
+        if (isScanned || rawValue == null || rawValue.isEmpty()) return;
+
+        Server server = Utils.parsePyloadServerQr(rawValue);
+        if (server != null) {
+            isScanned = true;
+            playSuccessFeedbackTone();
+            vibrateSuccessFeedback();
+
+            Intent resultIntent = new Intent();
+            resultIntent.putExtra(EXTRA_SCANNED_DATA, rawValue);
+            setResult(RESULT_OK, resultIntent);
+            mainHandler.postDelayed(this::finish, 150);
+        } else {
             long now = System.currentTimeMillis();
             if (now - lastInvalidFeedbackTimestamp > INVALID_QR_COOLDOWN_MS) {
                 lastInvalidFeedbackTimestamp = now;
@@ -401,9 +493,6 @@ public class BarcodeScannerActivity extends AppCompatActivity {
         mainHandler.removeCallbacksAndMessages(null);
         if (cameraExecutor != null) {
             cameraExecutor.shutdown();
-        }
-        if (barcodeScanner != null) {
-            barcodeScanner.close();
         }
         if (toneGenerator != null) {
             try {
