@@ -8,6 +8,7 @@ import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 
 import com.google.gson.Gson;
+import org.pyload.android.client.models.Server;
 import org.pyload.android.openapi.model.CaptchaTask;
 
 import java.net.URI;
@@ -185,5 +186,97 @@ public final class Utils {
 					+ Character.digit(s.charAt(i + 1), 16));
 		}
 		return data;
+	}
+
+	public static Server parsePyloadServerQr(String rawData) {
+		if (rawData == null || rawData.trim().isEmpty()) {
+			return null;
+		}
+
+		String data = rawData.trim();
+		try {
+			Uri uri = Uri.parse(data);
+			String scheme = uri.getScheme();
+			if (scheme == null || (!scheme.equalsIgnoreCase("http") && !scheme.equalsIgnoreCase("https"))) {
+				return null;
+			}
+
+			// Validate qr-redirector path or query marker
+			String path = uri.getPath();
+			String query = uri.getQuery();
+			boolean hasRedirectorMarker = (path != null && path.contains("qr-redirector"))
+					|| (query != null && query.contains("/qr-redirector"))
+					|| data.contains("/qr-redirector");
+
+			if (!hasRedirectorMarker) {
+				return null;
+			}
+
+			// Extract fragment / query parameters
+			String paramsString = null;
+			if (data.contains("#")) {
+				paramsString = data.substring(data.indexOf('#') + 1);
+				if (paramsString.startsWith("?")) {
+					paramsString = paramsString.substring(1);
+				}
+			} else if (query != null && !query.isEmpty()) {
+				paramsString = query;
+			}
+
+			if (paramsString == null || paramsString.trim().isEmpty()) {
+				return null;
+			}
+
+			Map<String, String> params = parseQueryParams(paramsString.trim());
+
+			// Must contain host, port, ssl, and key
+			String host = params.get("host");
+			String port = params.get("port");
+			String sslStr = params.get("ssl");
+			String key = params.containsKey("key") ? params.get("key") : params.get("api_key");
+			if (key == null) {
+				key = params.get("apiKey");
+			}
+
+			if (host == null || host.trim().isEmpty()
+					|| port == null || port.trim().isEmpty()
+					|| sslStr == null || sslStr.trim().isEmpty()
+					|| key == null || key.trim().isEmpty()) {
+				return null;
+			}
+
+			// Validate port is numeric
+			try {
+				int portNum = Integer.parseInt(port.trim());
+				if (portNum <= 0 || portNum > 65535) {
+					return null;
+				}
+			} catch (NumberFormatException e) {
+				return null;
+			}
+
+			boolean ssl = Boolean.parseBoolean(sslStr.trim());
+			boolean sslValidate = true;
+			if (params.containsKey("ssl_validate")) {
+				sslValidate = Boolean.parseBoolean(params.get("ssl_validate"));
+			}
+
+			String serverName = params.get("name");
+			if (serverName == null || serverName.trim().isEmpty()) {
+				serverName = host.trim();
+			}
+
+			String pathPrefix = params.get("path");
+			if (pathPrefix == null || pathPrefix.trim().isEmpty()) {
+				pathPrefix = params.get("path_prefix");
+			}
+			if (pathPrefix == null) {
+				pathPrefix = "";
+			}
+
+			return new Server(null, serverName.trim(), host.trim(), port.trim(), pathPrefix.trim(), ssl, sslValidate, key.trim());
+		} catch (Exception ignored) {
+			return null;
+		}
 	}
 }

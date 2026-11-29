@@ -8,9 +8,6 @@
     <string name="add">Hinzufügen</string>
     <string name="add_links">Link hinzufügen</string>
     <string name="add_server">Server hinzufügen</string>
-    <string name="scan_barcode">QR-Code scannen</string>
-    <string name="scan_failed">Scannen fehlgeschlagen oder abgebrochen</string>
-    <string name="invalid_qr_code">Ungültiges QR-Code-Format</string>
     <string name="addlinks_desc">Ein neues Paket hinzufügen.</string>
     <string name="api_key">API-Schlüssel</string>
     <string name="api_key_desc">Dein API-Schlüssel zur Authentifizierung.</string>
@@ -66,6 +63,7 @@
     <string name="general_config">Allgemeine Einstellungen</string>
     <string name="git_commit">Git-Commit</string>
     <string name="invalid">ungültig</string>
+    <string name="invalid_qr_code">Ungültiges QR-Code-Format</string>
     <string name="ip">Adresse</string>
     <string name="ip_desc">IP oder Hostname des pyLoad Servers.</string>
     <string name="keep_screen_on">Bildschirm anlassen</string>
@@ -134,6 +132,9 @@
     <string name="retrieve_captcha">Rufe Captcha-Anfragen ab</string>
     <string name="retrieve_captcha_desc">Zeige Captcha-Anfragen an, wenn die Übersicht geöffnet ist.</string>
     <string name="save">Speichern</string>
+    <string name="scan_barcode">QR-Code scannen</string>
+    <string name="scan_failed">Scannen fehlgeschlagen oder abgebrochen</string>
+    <string name="scan_hint_default">pyLoad-QR-Code im Rahmen ausrichten</string>
     <string name="search">Suche</string>
     <string name="server">Server</string>
     <string name="server_details">Serverdetails</string>

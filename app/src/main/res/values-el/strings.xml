@@ -8,9 +8,6 @@
     <string name="add">Προσθήκη</string>
     <string name="add_links">Προσθήκη Συνδέσμων</string>
     <string name="add_server">Προσθήκη διακομιστή</string>
-    <string name="scan_barcode">Σάρωση κωδικού QR</string>
-    <string name="scan_failed">Η σάρωση απέτυχε ή ακυρώθηκε</string>
-    <string name="invalid_qr_code">Μη έγκυρη μορφή κωδικού QR</string>
     <string name="addlinks_desc">Προσθήκη νέου πακέτου.</string>
     <string name="api_key">Κλειδί API</string>
     <string name="api_key_desc">Το κλειδί API σας για αυθεντικοποίηση.</string>
@@ -66,6 +63,7 @@
     <string name="general_config">Γενικές ρυθμίσεις</string>
     <string name="git_commit">Git Commit</string>
     <string name="invalid">μη έγκυρο</string>
+    <string name="invalid_qr_code">Μη έγκυρη μορφή κωδικού QR</string>
     <string name="ip">Διεύθυνση</string>
     <string name="ip_desc">Διεύθυνση IP ή όνομα κεντρικού υπολογιστή του απομακρυσμένου πυρήνα pyLoad.</string>
     <string name="keep_screen_on">Διατήρηση οθόνης αναμμένης</string>
@@ -134,6 +132,9 @@
     <string name="retrieve_captcha">Ανάκτηση εργασιών captcha</string>
     <string name="retrieve_captcha_desc">Ανάκτηση εργασιών captcha από το pyLoad όταν εμφανίζεται η οθόνη επισκόπησης.</string>
     <string name="save">Αποθήκευση</string>
+    <string name="scan_barcode">Σάρωση κωδικού QR</string>
+    <string name="scan_failed">Η σάρωση απέτυχε ή ακυρώθηκε</string>
+    <string name="scan_hint_default">Ευθυγραμμίστε τον κωδικό QR του pyLoad εντός του πλαισίου</string>
     <string name="search">Αναζήτηση</string>
     <string name="server">Διακομιστής</string>
     <string name="server_details">Λεπτομέρειες διακομιστή</string>

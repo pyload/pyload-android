@@ -8,9 +8,6 @@
     <string name="add">Ajouter</string>
     <string name="add_links">Ajouter des liens</string>
     <string name="add_server">Ajouter un serveur</string>
-    <string name="scan_barcode">Scanner le code QR</string>
-    <string name="scan_failed">Échec du scan ou annulé</string>
-    <string name="invalid_qr_code">Format de code QR non valide</string>
     <string name="addlinks_desc">Ajouter un nouveau paquet.</string>
     <string name="api_key">Clé API</string>
     <string name="api_key_desc">Votre clé API pour l\'authentification.</string>
@@ -66,6 +63,7 @@
     <string name="general_config">Configuration générale</string>
     <string name="git_commit">Git Commit</string>
     <string name="invalid">Non valide</string>
+    <string name="invalid_qr_code">Format de code QR non valide</string>
     <string name="ip">Adresse</string>
     <string name="ip_desc">IP ou nom de l\'hôte de l\'accès à distance du centre pyLoad.</string>
     <string name="keep_screen_on">Garder l\'écran allumé</string>
@@ -134,6 +132,9 @@
     <string name="retrieve_captcha">Récupérer la liste de captcha</string>
     <string name="retrieve_captcha_desc">Récupérer la liste des captchas depuis Pyload quand l\'aperçu est affiché.</string>
     <string name="save">Enregistrer</string>
+    <string name="scan_barcode">Scanner le code QR</string>
+    <string name="scan_failed">Échec du scan ou annulé</string>
+    <string name="scan_hint_default">Alignez le code QR pyLoad dans le cadre</string>
     <string name="search">Rechercher</string>
     <string name="server">Serveur</string>
     <string name="server_details">Détails du serveur</string>

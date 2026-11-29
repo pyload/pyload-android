@@ -8,9 +8,6 @@
     <string name="add">Додај</string>
     <string name="add_links">Додај везе</string>
     <string name="add_server">Додај сервер</string>
-    <string name="scan_barcode">Скенирајте QR код</string>
-    <string name="scan_failed">Скенирање није успело или је отказано</string>
-    <string name="invalid_qr_code">Неважећи формат QR кода</string>
     <string name="addlinks_desc">Додајте нови пакет.</string>
     <string name="api_key">API ključ</string>
     <string name="api_key_desc">Vaš API ključ za autentifikaciju.</string>
@@ -66,6 +63,7 @@
     <string name="general_config">Опште поставке</string>
     <string name="git_commit">Git Commit</string>
     <string name="invalid">неисправно</string>
+    <string name="invalid_qr_code">Неважећи формат QR кода</string>
     <string name="ip">Адреса</string>
     <string name="ip_desc">IP адреса ή главни рачунар удаљеног сервера pyLoad-а.</string>
     <string name="keep_screen_on">Не искључуј екран</string>
@@ -134,6 +132,9 @@
     <string name="retrieve_captcha">Преузимај потврдне кодове</string>
     <string name="retrieve_captcha_desc">Преузимајте потврдне кодове док је приказан „Преглед“.</string>
     <string name="save">Сачувај</string>
+    <string name="scan_barcode">Скенирајте QR код</string>
+    <string name="scan_failed">Скенирање није успело или је отказано</string>
+    <string name="scan_hint_default">Поравнајте pyLoad QR код унутар оквира</string>
     <string name="search">Pretraga</string>
     <string name="server">Сервер</string>
     <string name="server_details">Детаљи о серверу</string>

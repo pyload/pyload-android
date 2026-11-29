@@ -78,7 +78,7 @@
         android:paddingTop="8dp"
         android:paddingEnd="16dp"
         android:paddingBottom="8dp"
-        android:text="@string/scan_barcode"
+        android:text="@string/scan_hint_default"
         android:textAppearance="?attr/textAppearanceBodyMedium"
         android:textColor="@android:color/white" />
 

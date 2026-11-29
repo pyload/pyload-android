@@ -8,9 +8,6 @@
     <string name="add">הוסף</string>
     <string name="add_links">הוסף קישורים</string>
     <string name="add_server">הוסף שרת</string>
-    <string name="scan_barcode">סרוק קוד QR</string>
-    <string name="scan_failed">הסריקה נכשלה או בוטלה</string>
-    <string name="invalid_qr_code">פורמט קוד QR לא תקין</string>
     <string name="addlinks_desc">הוסף חבילה חדשה.</string>
     <string name="api_key">מפתח API</string>
     <string name="api_key_desc">מפתח ה‑API שלך לאימות.</string>
@@ -66,6 +63,7 @@
     <string name="general_config">הגדרות כלליות</string>
     <string name="git_commit">Git Commit</string>
     <string name="invalid">לא בתוקף</string>
+    <string name="invalid_qr_code">פורמט קוד QR לא תקין</string>
     <string name="ip">כתובת</string>
     <string name="ip_desc">IP או hostname של שרת pyLoad המרוחק.</string>
     <string name="keep_screen_on">השאר מסך דולק</string>
@@ -136,6 +134,9 @@
     <string name="retrieve_captcha">קבל משימות captcha</string>
     <string name="retrieve_captcha_desc">קבל משימות captcha מ- pyLoad כאשר מסך סקירה כללית מוצג.</string>
     <string name="save">שמור</string>
+    <string name="scan_barcode">סרוק קוד QR</string>
+    <string name="scan_failed">הסריקה נכשלה או בוטלה</string>
+    <string name="scan_hint_default">ישר את קוד ה-QR של pyLoad בתוך המסגרת</string>
     <string name="search">חיפוש</string>
     <string name="server">שרת</string>
     <string name="server_details">פרטי שרת</string>

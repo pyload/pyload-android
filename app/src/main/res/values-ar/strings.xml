@@ -8,9 +8,6 @@
     <string name="add">إضافة</string>
     <string name="add_links">اضافة روابط</string>
     <string name="add_server">إضافة خادم</string>
-    <string name="scan_barcode">مسح رمز QR</string>
-    <string name="scan_failed">فشل المسح الضوئي أو تم إلغاؤه</string>
-    <string name="invalid_qr_code">تنسيق رمز QR غير صالح</string>
     <string name="addlinks_desc">إضافة حزمة جديدة.</string>
     <string name="api_key">مفتاح API</string>
     <string name="api_key_desc">مفتاح API الخاص بك للمصادقة.</string>
@@ -66,6 +63,7 @@
     <string name="general_config">اعدادات عامة</string>
     <string name="git_commit">Git Commit</string>
     <string name="invalid">غير صالح</string>
+    <string name="invalid_qr_code">تنسيق رمز QR غير صالح</string>
     <string name="ip">عنوان</string>
     <string name="ip_desc">عنوان IP او اسم المضيف لمصدر باي لود البعيد.</string>
     <string name="keep_screen_on">إبقاء الشاشة مفعلة</string>
@@ -134,6 +132,9 @@
     <string name="retrieve_captcha">استرداد مهام كلمة التحقق</string>
     <string name="retrieve_captcha_desc">الحصول على كلمة التحقق من باي لود عند العرض.</string>
     <string name="save">حفظ</string>
+    <string name="scan_barcode">مسح رمز QR</string>
+    <string name="scan_failed">فشل المسح الضوئي أو تم إلغاؤه</string>
+    <string name="scan_hint_default">وجّه رمز QR الخاص بـ pyLoad داخل الإطار</string>
     <string name="search">بحث</string>
     <string name="server">خادم</string>
     <string name="server_details">تفاصيل الخادم</string>

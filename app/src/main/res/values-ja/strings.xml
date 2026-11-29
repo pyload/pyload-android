@@ -8,9 +8,6 @@
     <string name="add">追加</string>
     <string name="add_links">リンクを追加します。</string>
     <string name="add_server">サーバーを追加</string>
-    <string name="scan_barcode">QRコードをスキャン</string>
-    <string name="scan_failed">スキャンに失敗したかキャンセルされました</string>
-    <string name="invalid_qr_code">無効なQRコード形式です</string>
     <string name="addlinks_desc">新しいパッケージを追加します。</string>
     <string name="api_key">APIキー</string>
     <string name="api_key_desc">認証のためのAPIキー。</string>
@@ -66,6 +63,7 @@
     <string name="general_config">一般的な設定</string>
     <string name="git_commit">Gitコミット</string>
     <string name="invalid">無効です</string>
+    <string name="invalid_qr_code">無効なQRコード形式です</string>
     <string name="ip">アドレス</string>
     <string name="ip_desc">リモート pyLoad コアのIp アドレスまたはホスト名。</string>
     <string name="keep_screen_on">画面をオンにしたままにする</string>
@@ -134,6 +132,9 @@
     <string name="retrieve_captcha">キャプチャ タスクを取得します。</string>
     <string name="retrieve_captcha_desc">概要が表示されたときに pyLoad からキャプチャ タスクを取得します。</string>
     <string name="save">保存</string>
+    <string name="scan_barcode">QRコードをスキャン</string>
+    <string name="scan_failed">スキャンに失敗したかキャンセルされました</string>
+    <string name="scan_hint_default">フレーム内にpyLoadのQRコードを合わせてください</string>
     <string name="search">検索</string>
     <string name="server">サーバー</string>
     <string name="server_details">サーバーの詳細</string>

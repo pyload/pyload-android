@@ -8,9 +8,6 @@
     <string name="add">Adicionar</string>
     <string name="add_links">Adicionar Links</string>
     <string name="add_server">Adicionar servidor</string>
-    <string name="scan_barcode">Escanear código QR</string>
-    <string name="scan_failed">Falha ao escanear ou cancelado</string>
-    <string name="invalid_qr_code">Formato de código QR inválido</string>
     <string name="addlinks_desc">Adicione um novo pacote.</string>
     <string name="api_key">Chave API</string>
     <string name="api_key_desc">Sua chave de API para autenticação.</string>
@@ -66,6 +63,7 @@
     <string name="general_config">configuração geral</string>
     <string name="git_commit">Git Commit</string>
     <string name="invalid">Inválido</string>
+    <string name="invalid_qr_code">Formato de código QR inválido</string>
     <string name="ip">Endereço</string>
     <string name="ip_desc">IP ou nome do host do Core remoto do pyLoad .</string>
     <string name="keep_screen_on">Manter tela ligada</string>
@@ -134,6 +132,9 @@
     <string name="retrieve_captcha">Recuperar as tarefas do captcha</string>
     <string name="retrieve_captcha_desc">Obter tarefas de captcha do pyLoad quando a visão geral é exibida.</string>
     <string name="save">Salvar</string>
+    <string name="scan_barcode">Escanear código QR</string>
+    <string name="scan_failed">Falha ao escanear ou cancelado</string>
+    <string name="scan_hint_default">Alinhe o código QR do pyLoad dentro da moldura</string>
     <string name="search">Procurar</string>
     <string name="server">Servidor</string>
     <string name="server_details">Detalhes do servidor</string>
