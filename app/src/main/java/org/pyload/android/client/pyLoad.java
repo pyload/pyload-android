@@ -332,15 +332,14 @@ public class pyLoad extends FragmentTabsPager {
                 .setNegativeButton(R.string.cancel, null)
                 .create();
 
-        dialog.setOnShowListener(d -> {
-            Button neutralButton = dialog.getButton(DialogInterface.BUTTON_NEUTRAL);
-            if (neutralButton instanceof MaterialButton mb) {
-                mb.setIconResource(R.drawable.ic_settings_gear);
-                mb.setText("");
-                mb.setContentDescription(getString(R.string.manage_servers));
-                TooltipCompat.setTooltipText(mb, getString(R.string.manage_servers));
-            }
-        });
+        dialog.create();
+        Button neutralButton = dialog.getButton(DialogInterface.BUTTON_NEUTRAL);
+        if (neutralButton instanceof MaterialButton mb) {
+            mb.setIconResource(R.drawable.ic_settings_gear);
+            mb.setText("");
+            mb.setContentDescription(getString(R.string.manage_servers));
+            TooltipCompat.setTooltipText(mb, getString(R.string.manage_servers));
+        }
 
         dialog.show();
     }
